@@ -1,0 +1,131 @@
+{
+  "titre": "Résultats des deux modèles",
+  "evaluation": "Jeu de test SemEval-2018",
+  "modele_emotions": {
+    "description": "AraBERT multi-étiquettes (11 émotions), entraîné sur SemEval-2018 avec 480 tweets en darija ajoutés.",
+    "n_test": 1518,
+    "macro_f1": 0.621813761006815,
+    "micro_f1": 0.7039149598133264,
+    "jaccard": 0.5741530208921513,
+    "hamming": 0.13678284824529885,
+    "par_emotion": {
+      "anger": {
+        "precision": 0.7448275862068966,
+        "recall": 0.8866995073891626,
+        "f1": 0.8095952023988006,
+        "support": 609,
+        "seuil": 0.45
+      },
+      "anticipation": {
+        "precision": 0.2893081761006289,
+        "recall": 0.2911392405063291,
+        "f1": 0.2902208201892745,
+        "support": 158,
+        "seuil": 0.2
+      },
+      "disgust": {
+        "precision": 0.5128205128205128,
+        "recall": 0.759493670886076,
+        "f1": 0.6122448979591837,
+        "support": 316,
+        "seuil": 0.25
+      },
+      "fear": {
+        "precision": 0.8418803418803419,
+        "recall": 0.6677966101694915,
+        "f1": 0.7448015122873346,
+        "support": 295,
+        "seuil": 0.55
+      },
+      "joy": {
+        "precision": 0.8205128205128205,
+        "recall": 0.8956743002544529,
+        "f1": 0.8564476885644768,
+        "support": 393,
+        "seuil": 0.2
+      },
+      "love": {
+        "precision": 0.7642679900744417,
+        "recall": 0.8392370572207084,
+        "f1": 0.8,
+        "support": 367,
+        "seuil": 0.4
+      },
+      "optimism": {
+        "precision": 0.7574123989218329,
+        "recall": 0.8168604651162791,
+        "f1": 0.786013986013986,
+        "support": 344,
+        "seuil": 0.2
+      },
+      "pessimism": {
+        "precision": 0.42474916387959866,
+        "recall": 0.6737400530503979,
+        "f1": 0.521025641025641,
+        "support": 377,
+        "seuil": 0.25
+      },
+      "sadness": {
+        "precision": 0.7546218487394958,
+        "recall": 0.7754749568221071,
+        "f1": 0.7649063032367973,
+        "support": 579,
+        "seuil": 0.4
+      },
+      "surprise": {
+        "precision": 0.3170731707317073,
+        "recall": 0.34210526315789475,
+        "f1": 0.3291139240506329,
+        "support": 38,
+        "seuil": 0.1
+      },
+      "trust": {
+        "precision": 0.2536231884057971,
+        "recall": 0.45454545454545453,
+        "f1": 0.32558139534883723,
+        "support": 77,
+        "seuil": 0.1
+      }
+    }
+  },
+  "modele_sentiment": {
+    "description": "AraBERT binaire (positif / négatif), entraîné sur les étiquettes de valence SemEval-2018, tweets neutres exclus.",
+    "n_test": 619,
+    "accuracy": 0.9046849757673667,
+    "macro_f1": 0.9045853678927581,
+    "par_classe": {
+      "négatif": {
+        "precision": 0.9782608695652174,
+        "recall": 0.8359133126934984,
+        "f1": 0.9015025041736227,
+        "support": 323
+      },
+      "positif": {
+        "precision": 0.8454810495626822,
+        "recall": 0.9797297297297297,
+        "f1": 0.9076682316118936,
+        "support": 296
+      }
+    },
+    "matrice_confusion": [
+      [
+        270,
+        53
+      ],
+      [
+        6,
+        290
+      ]
+    ]
+  },
+  "explications_metriques": {
+    "macro_f1": "Moyenne du F1 de chaque classe, toutes comptées de la même façon : elle révèle les classes rares mal détectées.",
+    "micro_f1": "F1 calculé sur l'ensemble des décisions : il est dominé par les classes fréquentes.",
+    "jaccard": "Pour chaque tweet, part des émotions correctes parmi celles prédites ou réelles. C'est la mesure officielle de SemEval pour les émotions.",
+    "hamming": "Part des décisions (tweet, émotion) qui sont fausses. Plus elle est basse, mieux c'est.",
+    "precision_rappel": "La précision mesure la part des prédictions qui sont justes ; le rappel mesure la part des cas réels qui sont trouvés."
+  },
+  "explication_emotions": "Le modèle d'émotions obtient un Macro-F1 de 0.622 et un Jaccard de 0.574 sur 1518 tweets. Les émotions les mieux détectées sont joy, anger, love ; les plus difficiles sont anticipation, trust, surprise, qui ont peu d'exemples ou sont ambiguës.",
+  "explication_sentiment": "Le modèle de sentiment obtient un Macro-F1 de 0.905 sur 619 tweets. Quand il répond négatif, il a raison dans 98 % des cas, mais il retrouve seulement 84 % des tweets négatifs : il penche vers positif (rappel positif de 98 %).",
+  "comparaison": "Le sentiment a un score plus élevé (0.905 contre 0.622) parce que la tâche est plus simple : 2 classes au lieu de 11, une seule étiquette par tweet, tweets neutres exclus. Les émotions apportent une information plus fine : le sentiment ne distingue pas la colère de la tristesse, toutes deux négatives."
+}

@@ -1,0 +1,15 @@
+﻿.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environnements Python secondaires
+**/.venv_web/
+
+# Base de donnees locale et historique des analyses
+web_app/data/history.db
